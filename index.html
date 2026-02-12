@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CDS WS14 — Towards a unified account of motivation in development</title>
+  <meta name="description" content="Cognitive Development Society (CDS) Preconference Workshop WS14: Towards a unified account of motivation in development." />
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0f172a;     
+      --muted:#475569;     
+      --line:#e2e8f0;      
+      --soft:#f8fafc;     
+      --navy:#1f3347;     
+      --blue:#2b6cb0;      
+      --blue2:#1e4f86;     
+      --radius:14px;
+      --max: 980px;
+      --shadow: 0 8px 26px rgba(15, 23, 42, 0.08);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:var(--blue); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 60px}
+
+    /* Header */
+    header{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+
+    /* Banner */
+    .banner{
+      position:relative;
+      padding:22px;
+      background:
+        linear-gradient(180deg, rgba(43,108,176,0.06), rgba(43,108,176,0.00));
+    }
+    .banner-art{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      opacity:0.55;
+    }
+    .banner-art svg{
+      width:100%;
+      height:100%;
+      display:block;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+      position:relative;
+      z-index:2;
+;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:1px solid rgba(43,108,176,0.25);
+      background:#fff;
+      color:var(--blue2);
+      font-weight:800;
+      font-size:14px;
+      text-decoration:none;
+      box-shadow: 0 1px 0 rgba(15,23,42,0.03);
+    }
+    .btn:hover{
+      border-color: rgba(43,108,176,0.40);
+      text-decoration:none;
+      transform: translateY(-1px);
+      transition: transform .12s ease;
+    }
+    .btn.primary{
+      background: var(--blue);
+      border-color: var(--blue);
+      color:#fff;
+    }
+    .btn.primary:hover{opacity:.95}
+    .btn svg{width:16px;height:16px}
+
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(24px, 3vw, 36px);
+      line-height:1.15;
+      letter-spacing:-0.02em;
+      position:relative;
+      z-index:2;
+    }
+
+    .meta{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      position:relative;
+      z-index:2;
+    }
+    .meta b{color:var(--text)}
+    .meta .row{margin-top:4px}
+
+    /* Tabs */
+    .tabs{
+      padding:0 22px 18px;
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      border-top:1px solid var(--line);
+      background:#fff;
+    }
+    .tab{
+      margin-top:14px;
+      cursor:pointer;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--muted);
+      padding:9px 12px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:13px;
+    }
+    .tab[aria-selected="true"]{
+      color:#fff;
+      border-color: var(--navy);
+      background: var(--navy);
+    }
+
+    main{margin-top:16px}
+    .panel{display:none}
+    .panel.active{display:block}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:14px;
+    }
+    @media (max-width: 880px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .card{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow: 0 1px 0 rgba(15,23,42,0.03);
+    }
+    .card h2{
+      margin:0 0 10px;
+      font-size:16px;
+      letter-spacing:-0.01em;
+      color: var(--navy);
+    }
+    .muted{color:var(--muted)}
+
+    /* Organizers */
+    .people{display:grid; gap:10px; margin-top:10px}
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .person:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(15,23,42,0.08);
+    }
+
+    .organizer-photo {
+      width: 75px;
+      height: 75px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 50%;
+      border: 2px solid rgba(43,108,176,0.2);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .person-text b {
+      font-size: 15px;
+    }
+
+    .person-text .affil {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .person-text .email {
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    .person b{display:block}
+    .person .affil{color:var(--muted); font-size:13px; margin-top:2px}
+    .person .email{font-size:13px; margin-top:6px}
+
+    /* Speakers */
+    .speakers-grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap:10px;
+      margin-top:10px;
+    }
+    @media (max-width: 720px){
+      .speakers-grid{grid-template-columns:1fr}
+    }
+    .speaker {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .speaker:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(15,23,42,0.08);
+    }
+
+    .speaker-photo {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 50%;        /* circular headshot */
+      border: 2px solid rgba(43,108,176,0.2);
+      flex-shrink: 0;
+    }
+
+    .speaker-text .name {
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .speaker-text .inst {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .speaker .name{
+      font-weight:900;
+      color: var(--text);
+    }
+    .speaker .inst{
+      font-weight:500;           /* NOT bold */
+      color: var(--muted);
+      margin-top:2px;
+      font-size:13px;
+    }
+
+    .discussants-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .discussants-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+    /* Schedule table */
+    table{
+      width:100%;
+      border-collapse:collapse;
+      border:1px solid var(--line);
+      border-radius:12px;
+      overflow:hidden;
+      background:#fff;
+    }
+    thead th{
+      text-align:left;
+      font-size:12px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:var(--muted);
+      padding:12px;
+      border-bottom:1px solid var(--line);
+      background:rgba(43,108,176,0.06);
+    }
+    tbody td{
+      padding:12px;
+      border-bottom:1px solid var(--line);
+      vertical-align:top;
+      font-size:14px;
+    }
+    tbody tr:last-child td{border-bottom:none}
+    .time{
+      width:150px;
+      white-space:nowrap;
+      color:var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible{
+      outline:2px solid rgba(43,108,176,0.40);
+      outline-offset:2px;
+      border-radius:10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="banner">
+        <div class="banner-art" aria-hidden="true">
+          <svg viewBox="0 0 1200 220" preserveAspectRatio="none" fill="none">
+            <defs>
+              <linearGradient id="wash" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="rgba(31,51,71,0.18)"/>
+                <stop offset="0.55" stop-color="rgba(43,108,176,0.14)"/>
+                <stop offset="1" stop-color="rgba(43,108,176,0.00)"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,130 C220,70 380,190 600,130 C820,70 980,170 1200,110 L1200,0 L0,0 Z" fill="url(#wash)"/>
+            <path d="M0,170 C240,120 400,230 620,165 C840,100 980,200 1200,145" stroke="rgba(43,108,176,0.22)" stroke-width="3"/>
+            <path d="M0,95 C260,35 420,165 640,100 C860,35 1000,135 1200,75" stroke="rgba(31,51,71,0.18)" stroke-width="3"/>
+          </svg>
+        </div>
+
+        <div class="topbar">
+          <div></div>
+          <a class="btn primary" href="https://cogdevsoc.org/pre-conference-workshops-2/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.07 0l1.42-1.42a5 5 0 0 0-7.07-7.07L10 4.93" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M14 11a5 5 0 0 0-7.07 0L5.5 12.43a5 5 0 1 0 7.07 7.07L14 19.07" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Register now (WS14)
+          </a>
+        </div>
+
+        <h1>Towards a unified account of motivation in development</h1>
+
+        <div class="meta" aria-label="Workshop details">
+          <div class="row"><b>Cognitive Development Society Preconference Workshop (WS14)</b></div>
+          <div class="row"><b>Date:</b> Thursday April 9, 12:30 – 3:30pm</div>
+          <div class="row"><b>Location:</b> Hotel Bonaventure, Montreal</div>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Workshop pages">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="panel-home" id="tab-home" data-tab="home">Home</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-schedule" id="tab-schedule" data-tab="schedule">Schedule</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HOME -->
+      <section class="panel active" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+        <div class="grid">
+          <div class="card">
+            <h2>Summary</h2>
+            <p class="muted" style="margin-top:0">
+              Motivation is central to learning and development, yet existing theories are fragmented across disciplines.
+            </p>
+
+            <p class="muted">
+              Developmental theories (Deci &amp; Ryan, 1985; Gweon, 2021; Sobel &amp; Sommerville, 2009) emphasize basic psychological needs and social learning
+              while educational frameworks highlight children’s beliefs about their identity, intelligence, and task value (Silverman et al., 2023; Yeager &amp; Dweck, 2012; Wigfield &amp; Eccles, 2000).
+            </p>
+
+            <p class="muted">
+              Computational approaches formalize motivation as cost-benefit decisions (Shenhav et al., 2017) and intrinsic rewards as drivers of exploration (Haber, 2023; Nussenbaum et al., 2017).
+            </p>
+
+            <p class="muted">
+              Can these theories be integrated into a unified account of motivation across the lifespan?
+              This preconference synthesizes frameworks bridging developmental psychology, education, and computational modeling to advance the cognitive science of motivation.
+            </p>
+          </div>
+
+          <aside class="card">
+            <h2>Organizers</h2>
+            <div class="people" aria-label="Organizers list">
+
+              <div class="person">
+                <img src="EW.png" alt="Elaine Wang" class="organizer-photo">
+                <div class="person-text">
+                  <b>Elaine Wang</b>
+                  <div class="affil">Yale University</div>
+                  <div class="email">
+                    <a href="mailto:elaineyilin.wang@yale.edu">elaineyilin.wang@yale.edu</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="person">
+                <img src="BF.png" alt="Bella Fascendini" class="organizer-photo">
+                <div class="person-text">
+                  <b>Bella Fascendini</b>
+                  <div class="affil">Princeton University</div>
+                  <div class="email">
+                    <a href="mailto:bfascendini@princeton.edu">bfascendini@princeton.edu</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="person">
+                <img src="EY.png" alt="Eunice Yiu" class="organizer-photo">
+                <div class="person-text">
+                  <b>Eunice Yiu</b>
+                  <div class="affil">University of California</div>
+                  <div class="email">
+                    <a href="mailto:ey242@berkeley.edu">ey242@berkeley.edu</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="person">
+                <img src="JC.png" alt="Junyi Chu" class="organizer-photo">
+                <div class="person-text">
+                  <b>Junyi Chu</b>
+                  <div class="affil">Stanford University</div>
+                  <div class="email">
+                    <a href="mailto:junyichu@stanford.edu">junyichu@stanford.edu</a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SCHEDULE -->
+      <section class="panel" id="panel-schedule" role="tabpanel" aria-labelledby="tab-schedule">
+        <div class="card">
+          <h2>Invited Speakers</h2>
+
+          <div class="speakers-grid" aria-label="Invited speakers">
+
+            <div class="speaker">
+              <img src="DS.png" alt="David Silverman" class="speaker-photo">
+              <div class="speaker-text">
+                <div class="name">David Silverman</div>
+                <div class="inst">Yale University</div>
+              </div>
+            </div>
+
+            <div class="speaker">
+              <img src="JS.png" alt="Jessica Sommerville" class="speaker-photo">
+              <div class="speaker-text">
+                <div class="name">Jessica Sommerville</div>
+                <div class="inst">University of Toronto</div>
+              </div>
+            </div>
+
+            <div class="speaker">
+              <img src="KN.png" alt="Kate Nussenbaum" class="speaker-photo">
+              <div class="speaker-text">
+                <div class="name">Kate Nussenbaum</div>
+                <div class="inst">Boston University</div>
+              </div>
+            </div>
+
+            <div class="speaker">
+              <img src="NH.png" alt="Nicholas Haber" class="speaker-photo">
+              <div class="speaker-text">
+                <div class="name">Nicholas Haber</div>
+                <div class="inst">Stanford University</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h2>Discussants</h2>
+
+          <div class="discussants-grid" aria-label="Discussants">
+
+            <div class="speaker">
+              <img src="AG.png" alt="Alison Gopnik" class="speaker-photo">
+              <div class="speaker-text">
+                <div class="name">Alison Gopnik</div>
+                <div class="inst">UC Berkeley</div>
+              </div>
+            </div>
+
+            <div class="speaker">
+              <img src="HG.png" alt="Hyowon Gweon" class="speaker-photo">
+              <div class="speaker-text">
+                <div class="name">Hyowon Gweon</div>
+                <div class="inst">Stanford University</div>
+              </div>
+            </div>
+
+            <div class="speaker">
+              <img src="JL.png" alt="Julia Leonard" class="speaker-photo">
+              <div class="speaker-text">
+                <div class="name">Julia Leonard</div>
+                <div class="inst">Yale University</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h2>Tentative Schedule</h2>
+          <table aria-label="Schedule table">
+            <thead>
+              <tr>
+                <th style="width:160px">Time</th>
+                <th>Session</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="time">12:30 – 12:40</td>
+                <td><b>Opening Remarks</b></td>
+              </tr>
+              <tr>
+                <td class="time">12:40 – 1:05</td>
+                <td><b>Talk 1</b> by Jessica Sommerville</td>
+              </tr>
+              <tr>
+                <td class="time">1:05 – 1:20</td>
+                <td><b>Student Flashtalk I</b> by Bella Fascendini</td>
+              </tr>
+              <tr>
+                <td class="time">1:20 – 1:45</td>
+                <td><b>Talk 2</b> by Kate Nussenbaum</td>
+              </tr>
+              <tr>
+                <td class="time">1:45 – 1:55</td>
+                <td><b>Break</b></td>
+              </tr>
+              <tr>
+                <td class="time">1:55 – 2:20</td>
+                <td><b>Talk 3</b> by Nicholas Haber</td>
+              </tr>
+              <tr>
+                <td class="time">2:20 – 2:35</td>
+                <td><b>Student Flashtalk II</b> by Elaine Wang</td>
+              </tr>
+              <tr>
+                <td class="time">2:35 – 3:00</td>
+                <td><b>Talk 4</b> by David Silverman</td>
+              </tr>
+              <tr>
+                <td class="time">3:00 – 3:30</td>
+                <td><b>Closing Discussion</b> facilitated by Alison Gopnik, Hyowon Gweon, Natalia Velez, &amp; Julia Leonard</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function(){
+      const tabs = Array.from(document.querySelectorAll('.tab'));
+      const panels = {
+        home: document.getElementById('panel-home'),
+        schedule: document.getElementById('panel-schedule'),
+      };
+
+      function setTab(which, pushHash=true){
+        tabs.forEach(t => t.setAttribute('aria-selected', (t.dataset.tab === which) ? 'true' : 'false'));
+        Object.keys(panels).forEach(k => panels[k].classList.toggle('active', k === which));
+        if (pushHash) {
+          const hash = which === 'schedule' ? '#schedule' : '#home';
+          if (history.replaceState) history.replaceState(null, '', hash);
+          else location.hash = hash;
+        }
+      }
+
+      tabs.forEach(t => t.addEventListener('click', () => setTab(t.dataset.tab)));
+
+      const initial = (location.hash || '').toLowerCase();
+      if (initial.includes('schedule')) setTab('schedule', false);
+      else setTab('home', false);
+    })();
+  </script>
+</body>
+</html>
